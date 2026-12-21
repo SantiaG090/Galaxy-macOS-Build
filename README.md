@@ -96,6 +96,39 @@ versions and known limitations are documented here:
 
 Independent clean-environment reproduction remains pending.
 
+## Getting Started
+
+[![Development Environment Validation](https://github.com/SantiaG090/Galaxy-macOS-Build/actions/workflows/environment.yml/badge.svg)](https://github.com/SantiaG090/Galaxy-macOS-Build/actions/workflows/environment.yml)
+
+### Clone the repository
+
+```bash
+git clone https://github.com/SantiaG090/Galaxy-macOS-Build.git
+cd Galaxy-macOS-Build
+```
+
+### Validate your development environment
+
+```bash
+bash scripts/check-environment.sh
+```
+
+This diagnostic checks native ARM64 architecture,
+development tools, Xcode and Metal compiler availability.
+
+No dependencies are installed automatically.
+
+Consult the authorized upstream documentation for
+runtime preparation and build requirements.
+
+## Reproducibility Status
+
+- [x] Development environment documented
+- [x] Automated environment validation passed
+- [x] ARM64 verification tool available
+- [ ] Independent end-to-end reproduction
+- [ ] Extended hardware compatibility testing
+
 ## Legal Disclaimer
 
 This repository does not distribute game ROMs, XCI
