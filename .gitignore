@@ -1,0 +1,64 @@
+# Private game data
+private/
+input/
+extract/
+data/
+romfs/
+exefs/
+firmware/
+keys/
+saves/
+run/
+aoc/
+obsolete/
+
+# Proprietary files
+*.xci
+*.nsp
+*.nca
+*.nso
+*.nro
+*.img
+*.rom
+*.bin
+
+# Credentials
+*.key
+*.keys
+*.pem
+.env
+.env.*
+
+# Build artifacts
+build/
+*_build/
+generated/
+patched_*/
+shader/
+shaders/
+cache/
+*.dylib
+*.metallib
+*.spv
+*.app/
+*.icns
+*.dmg
+*.pkg
+
+# Backups
+backups/
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Temporary files
+logs/
+*.log
+*.tmp
+temp/
+.DS_Store
+__pycache__/
+.venv/
+venv/
