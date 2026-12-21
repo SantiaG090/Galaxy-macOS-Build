@@ -20,7 +20,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate script syntax
-        run: bash -n scripts/check-environment.sh
+        run: |
+          bash -n scripts/check-environment.sh
+          bash -n scripts/package-app.sh
 
       - name: Check development environment
         run: bash scripts/check-environment.sh
+
+      - name: Test ARM64 application packaging
+        run: |
+          WORK="$(mktemp -d)"
+          printf 'int main(void) { return 0; }\n' > "$WORK/test.c"
+          clang -arch arm64 "$WORK/test.c" -o "$WORK/test"
+
+          APP="$WORK/Test.app"
+
+          bash scripts/package-app.sh "$WORK/test" "$APP"
+
+          bash scripts/verify.sh "$APP/Contents/MacOS/Launcher"
+
+          codesign --verify --deep --strict "$APP"
+
+          "$APP/Contents/MacOS/Launcher"
+
+          echo "[PASS] Application integration test completed"
