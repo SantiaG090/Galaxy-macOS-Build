@@ -1,0 +1,47 @@
+name: Engineering Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Apple Silicon Validation
+    runs-on: macos-15
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate repository structure
+        run: |
+          for FILE in README.md LICENSE .gitignore scripts/verify.sh; do
+            test -s "$FILE" || exit 1
+            echo "[PASS] $FILE"
+          done
+
+      - name: Validate Bash syntax
+        run: bash -n scripts/verify.sh
+
+      - name: Check prohibited files
+        run: |
+          if git ls-files | grep -Ei '\.(xci|nsp|nca|nso|nro|keys|key|pem|bin|img|rom|metallib|zip|rar|7z|dmg|pkg)$|(^|/)(private|firmware|keys|[^/]+\.app)/'; then
+            echo "[FAIL] Prohibited files detected"
+            exit 1
+          fi
+
+      - name: Validate ARM64 architecture
+        run: test "$(uname -m)" = "arm64"
+
+      - name: Test verification tool
+        run: |
+          printf 'int main(void) { return 0; }\n' > "$RUNNER_TEMP/test.c"
+          clang -arch arm64 "$RUNNER_TEMP/test.c" -o "$RUNNER_TEMP/test"
+          bash scripts/verify.sh "$RUNNER_TEMP/test"
