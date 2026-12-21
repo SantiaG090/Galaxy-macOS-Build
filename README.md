@@ -87,6 +87,15 @@ validation and application packaging.
 - Exact original upstream build revision is unconfirmed.
 - Clean-install reproduction testing is pending.
 
+## Reproducibility Reference
+
+The shared NXNative development environment, toolchain
+versions and known limitations are documented here:
+
+[Apple Silicon Gaming Lab — NXNative Environment](https://github.com/SantiaG090/Apple-Silicon-Gaming-Lab/blob/main/docs/nxnative-environment.md)
+
+Independent clean-environment reproduction remains pending.
+
 ## Legal Disclaimer
 
 This repository does not distribute game ROMs, XCI
