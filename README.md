@@ -5,6 +5,7 @@
 ![Graphics](https://img.shields.io/badge/Graphics-Metal-purple)
 ![Hardware](https://img.shields.io/badge/Hardware-Apple_M4-red)
 ![Status](https://img.shields.io/badge/Status-Locally_Tested-success)
+[![Engineering Validation](https://github.com/SantiaG090/Galaxy-macOS-Build/actions/workflows/validate.yml/badge.svg)](https://github.com/SantiaG090/Galaxy-macOS-Build/actions/workflows/validate.yml)
 
 ## Overview
 
